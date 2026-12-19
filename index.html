@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>職業安全衛生 證照練習題</title>
+  <style>
+    :root {
+      --bg: #F5F7F6;
+      --surface: #FFFFFF;
+      --surface-soft: #F0F4F2;
+      --primary: #2F5D50;
+      --primary-hover: #254B40;
+      --primary-soft: #E7F0ED;
+      --text: #1F2933;
+      --text-muted: #52606D;
+      --border: #D9E2EC;
+      --correct: #1E7E4E;
+      --correct-bg: #E8F6EE;
+      --wrong: #C93636;
+      --wrong-hover: #A92828;
+      --wrong-bg: #FDECEC;
+      --warn: #B45309;
+      --warn-bg: #FEF3C7;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(31, 41, 51, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 16px 14px 32px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .privacy-banner {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #C5DCD4;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px 16px;
+      margin-bottom: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    .title-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .main-title {
+      font-size: 1.45rem;
+      line-height: 1.35;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .info-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 18px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .info-list li {
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .notice-box {
+      background: var(--warn-bg);
+      border: 1px solid #F6D88C;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      color: #78350F;
+      overflow-wrap: anywhere;
+    }
+
+    .notice-box-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .excluded-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+
+    .excluded-list li {
+      margin-bottom: 6px;
+    }
+
+    .excluded-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    details.notice-box {
+      margin-top: 14px;
+      margin-bottom: 0;
+    }
+
+    details.notice-box > summary {
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 0;
+      list-style: none;
+    }
+
+    details.notice-box > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.notice-box > summary::after {
+      content: "展開";
+      margin-left: auto;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(180, 83, 9, 0.12);
+      color: #78350F;
+    }
+
+    details.notice-box[open] > summary {
+      margin-bottom: 8px;
+    }
+
+    details.notice-box[open] > summary::after {
+      content: "收合";
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+      text-align: center;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-soft);
+    }
+
+    .btn-danger {
+      background: var(--wrong);
+      color: #FFFFFF;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--wrong-hover);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border-color: var(--border);
+      min-height: 44px;
+      font-size: 0.92rem;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .btn-sm {
+      width: auto;
+      min-height: 38px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      border-radius: 10px;
+    }
+
+    /* 作答頁頂部列 */
+    .quiz-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .progress-text {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #DCE5E1;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .question-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .origin-tag {
+      display: inline-block;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--text);
+      margin-bottom: 16px;
+      overflow-wrap: anywhere;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 14px;
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      line-height: 1.45;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      overflow-wrap: anywhere;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--surface-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      flex: 0 0 32px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      color: var(--primary);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
+
+    .option-label {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .option-btn.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct);
+      color: #124D30;
+    }
+
+    .option-btn.is-correct .option-letter {
+      background: var(--correct);
+      color: #FFFFFF;
+    }
+
+    .option-btn.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong);
+      color: #8E1F1F;
+    }
+
+    .option-btn.is-wrong .option-letter {
+      background: var(--wrong);
+      color: #FFFFFF;
+    }
+
+    .feedback-box {
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+      border: 1px solid transparent;
+      overflow-wrap: anywhere;
+    }
+
+    .feedback-box.is-correct {
+      background: var(--correct-bg);
+      border-color: #A7DFC1;
+      color: #124D30;
+    }
+
+    .feedback-box.is-wrong {
+      background: var(--wrong-bg);
+      border-color: #F4B6B6;
+      color: #8E1F1F;
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+
+    .feedback-explain {
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .quiz-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .secondary-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .secondary-actions.is-single {
+      grid-template-columns: 1fr;
+    }
+
+    /* 結果頁 */
+    .score-hero {
+      text-align: center;
+      padding: 10px 4px 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .score-number {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+      margin: 6px 0;
+    }
+
+    .score-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .unanswered-note {
+      font-size: 0.88rem;
+      color: var(--wrong);
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .section-heading {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .wrong-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .wrong-item {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--wrong);
+      border-radius: 10px;
+      padding: 12px;
+      background: #FFFFFF;
+      overflow-wrap: anywhere;
+    }
+
+    .wrong-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--wrong-bg);
+      color: var(--wrong);
+    }
+
+    .status-pill.is-unanswered {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .wrong-q-text {
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 0.98rem;
+    }
+
+    .wrong-detail {
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .wrong-explain {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .perfect-box {
+      background: var(--correct-bg);
+      border: 1px solid #A7DFC1;
+      color: #124D30;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    /* 網頁自製確認視窗 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 360px;
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 20px 18px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25);
+      overflow-wrap: anywhere;
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .modal-message {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      line-height: 1.55;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <main class="app-container">
+    <div class="privacy-banner" role="note">
+      成績只顯示在這支手機上，不會記錄
+    </div>
+
+    <!-- 起始頁 -->
+    <section id="start-screen" class="card">
+      <span class="title-badge">職業安全衛生／工場安全</span>
+      <h1 class="main-title">證照練習題</h1>
+      <p class="subtitle">專為手機單手操作設計，打開就能馬上練習。</p>
+
+      <ul class="info-list">
+        <li>題數：共 <strong id="valid-count-text">13</strong> 題有效題目（每次打開皆隨機排列）</li>
+        <li>作答方式：一次一題，點選後按「下一題」前進</li>
+        <li>回饋模式：每題選完立刻顯示對錯與解析</li>
+      </ul>
+
+      <button type="button" class="btn btn-primary" id="start-btn">開始練習</button>
+
+      <details class="notice-box" id="start-excluded-box">
+        <summary class="notice-box-title">題庫異常排除說明（不計入本次測驗）</summary>
+        <div>已保留原始題庫檔案未做修改；以下 2 題因題庫本身異常，本網頁已自動排除，不會算對或算錯：</div>
+        <ul class="excluded-list" id="start-excluded-list"></ul>
+      </details>
+    </section>
+
+    <!-- 作答頁 -->
+    <section id="quiz-screen" class="hidden">
+      <div class="quiz-topbar">
+        <div class="progress-text" id="progress-text">第 1 / 13 題</div>
+        <button type="button" class="btn btn-ghost btn-sm" id="quiz-restart-btn">重新開始</button>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="card">
+        <div class="question-meta">
+          <span class="origin-tag" id="origin-tag">原題號 #1</span>
+        </div>
+        <h2 class="question-text" id="question-text"></h2>
+
+        <div class="options-list" id="options-list"></div>
+
+        <div id="feedback-box" class="feedback-box hidden" aria-live="polite">
+          <div class="feedback-title" id="feedback-title"></div>
+          <div class="feedback-explain" id="feedback-explain"></div>
+        </div>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-primary" id="next-btn" disabled>下一題</button>
+          <div class="secondary-actions" id="secondary-actions">
+            <button type="button" class="btn btn-ghost" id="skip-btn">先跳過這題（算錯）</button>
+            <button type="button" class="btn btn-ghost" id="finish-early-btn">提早看成績</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 結果頁 -->
+    <section id="result-screen" class="hidden">
+      <div class="card">
+        <div class="score-hero">
+          <div style="font-size: 0.95rem; color: var(--text-muted); font-weight: 600;">本次練習成績</div>
+          <div class="score-number" id="result-score">0 分</div>
+          <div style="font-size: 0.88rem; color: var(--primary); font-weight: 600;">成績只顯示在這支手機上，不會記錄</div>
+        </div>
+
+        <div class="score-stats">
+          <div class="stat-box">
+            <div class="stat-value" id="stat-total">13</div>
+            <div class="stat-label">總題數</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="stat-correct" style="color: var(--correct);">0</div>
+            <div class="stat-label">答對題數</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="stat-wrong" style="color: var(--wrong);">0</div>
+            <div class="stat-label">錯題／未作答</div>
+          </div>
+        </div>
+
+        <div id="unanswered-note" class="unanswered-note hidden"></div>
+
+        <button type="button" class="btn btn-primary" id="result-restart-btn">重新開始</button>
+      </div>
+
+      <div class="card">
+        <h2 class="section-heading" id="wrong-heading">錯題與未作答清單（0 題）</h2>
+        <div id="wrong-list" class="wrong-list"></div>
+      </div>
+
+      <div class="notice-box">
+        <div class="notice-box-title">題庫異常排除說明（未計入總分）</div>
+        <div>以下 2 題因原題庫資料異常，已從本次 13 題練習中排除：</div>
+        <ul class="excluded-list" id="result-excluded-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- 網頁自製確認視窗（不使用瀏覽器原生彈窗） -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-title" id="modal-title">確認操作</div>
+      <div class="modal-message" id="modal-message"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="modal-cancel-btn">取消</button>
+        <button type="button" class="btn btn-danger" id="modal-confirm-btn">確認</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 有效題庫：取自「證照練習題庫.xlsx」（工作表「題庫」）原題號 1～13
+    const VALID_QUESTIONS = [
+      {
+        id: 1,
+        question: "發現同事觸電倒在地上，第一步應該做什麼？",
+        options: {
+          A: "立刻用手把他拉開",
+          B: "先切斷電源",
+          C: "潑水讓他清醒",
+          D: "用力搖醒他"
+        },
+        answer: "B",
+        explanation: "人還在通電時去碰他，自己也會觸電。先關電源，再救人。"
+      },
+      {
+        id: 2,
+        question: "使用乾粉滅火器時，第一個動作是什麼？",
+        options: {
+          A: "拉開安全插銷",
+          B: "對準火焰根部噴射",
+          C: "壓下握把",
+          D: "左右掃射"
+        },
+        answer: "A",
+        explanation: "口訣：拉、瞄、壓、掃。沒拉開插銷，後面都做不了。"
+      },
+      {
+        id: 3,
+        question: "搬運重物時，哪一種姿勢比較正確？",
+        options: {
+          A: "雙腿打直，彎腰直接抬",
+          B: "屈膝、背打直，用腿的力量站起來",
+          C: "單手拎起來快步走",
+          D: "扭著腰轉身放下"
+        },
+        answer: "B",
+        explanation: "用腿出力，腰才不容易受傷。"
+      },
+      {
+        id: 4,
+        question: "下列哪一項屬於「個人防護具」？",
+        options: {
+          A: "安全帽",
+          B: "工作桌",
+          C: "掃把",
+          D: "滅火器"
+        },
+        answer: "A",
+        explanation: "個人防護具是穿戴在身上保護自己的用品。"
+      },
+      {
+        id: 5,
+        question: "操作鑽床這類旋轉機械時，不應該穿戴什麼？",
+        options: {
+          A: "護目鏡",
+          B: "寬鬆的袖口與手套",
+          C: "安全鞋",
+          D: "耳塞"
+        },
+        answer: "B",
+        explanation: "寬鬆的衣物和手套可能被捲進轉動的零件。"
+      },
+      {
+        id: 6,
+        question: "依照常見的安全色，紅色通常代表什麼？",
+        options: {
+          A: "禁止、停止或消防設備",
+          B: "注意、警告",
+          C: "安全、可通行",
+          D: "指示、必須做"
+        },
+        answer: "A",
+        explanation: "紅色是禁止與消防，黃色是警告，綠色是安全，藍色是指示。"
+      },
+      {
+        id: 7,
+        question: "依照常見的安全色，黃色通常代表什麼？",
+        options: {
+          A: "禁止",
+          B: "警告、注意",
+          C: "安全",
+          D: "消防設備"
+        },
+        answer: "B",
+        explanation: "黃色提醒你前面有危險，要小心。"
+      },
+      {
+        id: 8,
+        question: "想知道化學品有什麼危害、受傷怎麼急救，應該看什麼？",
+        options: {
+          A: "商品價目表",
+          B: "出貨單",
+          C: "安全資料表（SDS）",
+          D: "保固卡"
+        },
+        answer: "C",
+        explanation: "安全資料表會寫成分、危害和急救方式。"
+      },
+      {
+        id: 9,
+        question: "在噪音很大的場所長時間工作，應該怎麼做？",
+        options: {
+          A: "把音樂開更大聲",
+          B: "什麼都不用做",
+          C: "把窗戶關起來",
+          D: "配戴耳塞或耳罩"
+        },
+        answer: "D",
+        explanation: "長期處在高噪音下會傷害聽力。"
+      },
+      {
+        id: 10,
+        question: "工場地面有油漬，最適當的做法是什麼？",
+        options: {
+          A: "立刻清理，或先放置警示標示",
+          B: "繞過去就好",
+          C: "等下班再說",
+          D: "撒一點水"
+        },
+        answer: "A",
+        explanation: "有人滑倒才處理就晚了，發現就先擋住或清掉。"
+      },
+      {
+        id: 11,
+        question: "電氣設備起火，不可以用哪一種方式滅火？",
+        options: {
+          A: "水",
+          B: "乾粉滅火器",
+          C: "二氧化碳滅火器",
+          D: "先切斷電源"
+        },
+        answer: "A",
+        explanation: "水會導電，澆在通電的設備上可能觸電。"
+      },
+      {
+        id: 12,
+        question: "進入槽、井、地下室這類侷限空間作業前，應該先做什麼？",
+        options: {
+          A: "直接進去看看",
+          B: "戴口罩就好",
+          C: "先測氧氣濃度和有害氣體",
+          D: "多找一個人跟著進去"
+        },
+        answer: "C",
+        explanation: "裡面可能缺氧或有毒氣，要先測再進。"
+      },
+      {
+        id: 13,
+        question: "化學藥劑噴到眼睛，應該怎麼做？",
+        options: {
+          A: "用手揉眼睛",
+          B: "立刻用大量清水沖洗至少 15 分鐘",
+          C: "閉上眼睛休息",
+          D: "滴眼藥水就好"
+        },
+        answer: "B",
+        explanation: "越快用大量清水沖洗，傷害越小，之後再就醫。"
+      }
+    ];
+
+    // 題庫異常題目：依規範排除於計分之外，僅於畫面清楚列出回報
+    const EXCLUDED_QUESTIONS = [
+      {
+        id: 14,
+        question: "實習時戴安全帽，下顎帶應該怎麼處理？",
+        reason: "答案欄為「E」，超出選項 A～D 範圍（不擅自更改答案，先行排除不計分）。"
+      },
+      {
+        id: 15,
+        question: "依照常見的安全色，黃色通常代表什麼？",
+        reason: "題目、選項、答案與解析皆與原題號 7 完全重複（先行排除不計分）。"
+      }
+    ];
+
+    const OPTION_KEYS = ["A", "B", "C", "D"];
+
+    const state = {
+      deck: [],
+      currentIndex: 0,
+      records: [], // 每題紀錄：{ questionId, selected: "A"~"D" | null, isCorrect: boolean }
+      modalConfirmAction: null
+    };
+
+    const el = {
+      startScreen: document.getElementById("start-screen"),
+      quizScreen: document.getElementById("quiz-screen"),
+      resultScreen: document.getElementById("result-screen"),
+      validCountText: document.getElementById("valid-count-text"),
+      startExcludedList: document.getElementById("start-excluded-list"),
+      resultExcludedList: document.getElementById("result-excluded-list"),
+      startBtn: document.getElementById("start-btn"),
+      quizRestartBtn: document.getElementById("quiz-restart-btn"),
+      progressText: document.getElementById("progress-text"),
+      progressFill: document.getElementById("progress-fill"),
+      originTag: document.getElementById("origin-tag"),
+      questionText: document.getElementById("question-text"),
+      optionsList: document.getElementById("options-list"),
+      feedbackBox: document.getElementById("feedback-box"),
+      feedbackTitle: document.getElementById("feedback-title"),
+      feedbackExplain: document.getElementById("feedback-explain"),
+      nextBtn: document.getElementById("next-btn"),
+      secondaryActions: document.getElementById("secondary-actions"),
+      skipBtn: document.getElementById("skip-btn"),
+      finishEarlyBtn: document.getElementById("finish-early-btn"),
+      resultScore: document.getElementById("result-score"),
+      statTotal: document.getElementById("stat-total"),
+      statCorrect: document.getElementById("stat-correct"),
+      statWrong: document.getElementById("stat-wrong"),
+      unansweredNote: document.getElementById("unanswered-note"),
+      wrongHeading: document.getElementById("wrong-heading"),
+      wrongList: document.getElementById("wrong-list"),
+      resultRestartBtn: document.getElementById("result-restart-btn"),
+      confirmModal: document.getElementById("confirm-modal"),
+      modalTitle: document.getElementById("modal-title"),
+      modalMessage: document.getElementById("modal-message"),
+      modalCancelBtn: document.getElementById("modal-cancel-btn"),
+      modalConfirmBtn: document.getElementById("modal-confirm-btn")
+    };
+
+    function shuffleArray(items) {
+      const copy = items.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
+      }
+      return copy;
+    }
+
+    function renderExcludedLists() {
+      const targets = [el.startExcludedList, el.resultExcludedList];
+      targets.forEach((ul) => {
+        ul.innerHTML = "";
+        EXCLUDED_QUESTIONS.forEach((item) => {
+          const li = document.createElement("li");
+          const strong = document.createElement("strong");
+          strong.textContent = `原題號 ${item.id}：`;
+          li.appendChild(strong);
+          li.appendChild(document.createTextNode(`${item.question}（${item.reason}）`));
+          ul.appendChild(li);
+        });
+      });
+    }
+
+    function showScreen(screenName) {
+      el.startScreen.classList.toggle("hidden", screenName !== "start");
+      el.quizScreen.classList.toggle("hidden", screenName !== "quiz");
+      el.resultScreen.classList.toggle("hidden", screenName !== "result");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function startNewQuiz() {
+      state.deck = shuffleArray(VALID_QUESTIONS);
+      state.currentIndex = 0;
+      state.records = state.deck.map((q) => ({
+        questionId: q.id,
+        selected: null,
+        isCorrect: false
+      }));
+      showScreen("quiz");
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      const total = state.deck.length;
+      const idx = state.currentIndex;
+      const q = state.deck[idx];
+      const record = state.records[idx];
+      const answered = record.selected !== null;
+
+      el.progressText.textContent = `第 ${idx + 1} / ${total} 題`;
+      el.progressFill.style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
+      el.originTag.textContent = `原題號 #${q.id}`;
+      el.questionText.textContent = q.question;
+
+      el.optionsList.innerHTML = "";
+      OPTION_KEYS.forEach((key) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.dataset.option = key;
+        btn.disabled = answered;
+
+        if (answered) {
+          if (key === q.answer) {
+            btn.classList.add("is-correct");
+          } else if (key === record.selected && !record.isCorrect) {
+            btn.classList.add("is-wrong");
+          }
+        }
+
+        const letterSpan = document.createElement("span");
+        letterSpan.className = "option-letter";
+        letterSpan.textContent = key;
+
+        const labelSpan = document.createElement("span");
+        labelSpan.className = "option-label";
+        labelSpan.textContent = q.options[key];
+
+        btn.appendChild(letterSpan);
+        btn.appendChild(labelSpan);
+        btn.addEventListener("click", () => handleSelectOption(key));
+        el.optionsList.appendChild(btn);
+      });
+
+      const isLastQuestion = idx === total - 1;
+
+      if (answered) {
+        el.feedbackBox.classList.remove("hidden", "is-correct", "is-wrong");
+        el.feedbackBox.classList.add(record.isCorrect ? "is-correct" : "is-wrong");
+        el.feedbackTitle.textContent = record.isCorrect
+          ? "✓ 答對了！"
+          : `✗ 答錯了（正確答案：${q.answer}）`;
+        el.feedbackExplain.textContent = `解析：${q.explanation}`;
+        el.nextBtn.disabled = false;
+        el.skipBtn.classList.add("hidden");
+        if (isLastQuestion) {
+          el.finishEarlyBtn.classList.add("hidden");
+          el.secondaryActions.classList.add("hidden");
+          el.secondaryActions.classList.remove("is-single");
+        } else {
+          el.finishEarlyBtn.classList.remove("hidden");
+          el.secondaryActions.classList.remove("hidden");
+          el.secondaryActions.classList.add("is-single");
+        }
+      } else {
+        el.feedbackBox.classList.add("hidden");
+        el.feedbackBox.classList.remove("is-correct", "is-wrong");
+        el.nextBtn.disabled = true;
+        el.skipBtn.classList.remove("hidden");
+        el.finishEarlyBtn.classList.remove("hidden");
+        el.secondaryActions.classList.remove("hidden", "is-single");
+      }
+
+      el.nextBtn.textContent = idx === total - 1 ? "查看成績" : "下一題";
+    }
+
+    function handleSelectOption(choiceKey) {
+      const idx = state.currentIndex;
+      const q = state.deck[idx];
+      const record = state.records[idx];
+      if (record.selected !== null) {
+        return;
+      }
+      record.selected = choiceKey;
+      record.isCorrect = choiceKey === q.answer;
+      renderCurrentQuestion();
+    }
+
+    function goNextOrResult() {
+      if (state.currentIndex < state.deck.length - 1) {
+        state.currentIndex += 1;
+        renderCurrentQuestion();
+        window.scrollTo({ top: 0, behavior: "instant" });
+      } else {
+        renderResultScreen();
+      }
+    }
+
+    function renderResultScreen() {
+      const total = state.deck.length;
+      let correctCount = 0;
+      let unansweredCount = 0;
+      const wrongItems = [];
+
+      state.deck.forEach((q, idx) => {
+        const rec = state.records[idx];
+        if (rec.isCorrect) {
+          correctCount += 1;
+        } else {
+          if (rec.selected === null) {
+            unansweredCount += 1;
+          }
+          wrongItems.push({ question: q, record: rec });
+        }
+      });
+
+      const wrongCount = wrongItems.length;
+      const score = Math.round((correctCount / total) * 100);
+
+      el.resultScore.textContent = `${score} 分`;
+      el.statTotal.textContent = String(total);
+      el.statCorrect.textContent = String(correctCount);
+      el.statWrong.textContent = String(wrongCount);
+
+      if (unansweredCount > 0) {
+        el.unansweredNote.textContent = `其中有 ${unansweredCount} 題未作答，依規則計為答錯並列入下方清單。`;
+        el.unansweredNote.classList.remove("hidden");
+      } else {
+        el.unansweredNote.classList.add("hidden");
+      }
+
+      el.wrongHeading.textContent = `錯題與未作答清單（${wrongCount} 題）`;
+      el.wrongList.innerHTML = "";
+
+      if (wrongCount === 0) {
+        const perfect = document.createElement("div");
+        perfect.className = "perfect-box";
+        perfect.textContent = "太棒了！全部 13 題都答對，沒有任何錯題。";
+        el.wrongList.appendChild(perfect);
+      } else {
+        wrongItems.forEach(({ question, record }) => {
+          const item = document.createElement("div");
+          item.className = "wrong-item";
+
+          const head = document.createElement("div");
+          head.className = "wrong-item-head";
+
+          const tag = document.createElement("span");
+          tag.className = "origin-tag";
+          tag.textContent = `原題號 #${question.id}`;
+
+          const pill = document.createElement("span");
+          const isUnanswered = record.selected === null;
+          pill.className = isUnanswered ? "status-pill is-unanswered" : "status-pill";
+          pill.textContent = isUnanswered ? "未作答（算錯）" : "答錯";
+
+          head.appendChild(tag);
+          head.appendChild(pill);
+
+          const qText = document.createElement("div");
+          qText.className = "wrong-q-text";
+          qText.textContent = question.question;
+
+          const yourAns = document.createElement("div");
+          yourAns.className = "wrong-detail";
+          yourAns.textContent = isUnanswered
+            ? "你的作答：未作答"
+            : `你的作答：${record.selected}. ${question.options[record.selected]}`;
+
+          const rightAns = document.createElement("div");
+          rightAns.className = "wrong-detail";
+          rightAns.style.color = "var(--correct)";
+          rightAns.style.fontWeight = "700";
+          rightAns.textContent = `正確答案：${question.answer}. ${question.options[question.answer]}`;
+
+          const explain = document.createElement("div");
+          explain.className = "wrong-explain";
+          explain.textContent = `解析：${question.explanation}`;
+
+          item.appendChild(head);
+          item.appendChild(qText);
+          item.appendChild(yourAns);
+          item.appendChild(rightAns);
+          item.appendChild(explain);
+          el.wrongList.appendChild(item);
+        });
+      }
+
+      showScreen("result");
+    }
+
+    function openConfirmModal({ title, message, confirmLabel, onConfirm }) {
+      el.modalTitle.textContent = title;
+      el.modalMessage.textContent = message;
+      el.modalConfirmBtn.textContent = confirmLabel;
+      state.modalConfirmAction = onConfirm;
+      el.confirmModal.classList.remove("hidden");
+      el.modalCancelBtn.focus();
+    }
+
+    function closeConfirmModal() {
+      el.confirmModal.classList.add("hidden");
+      state.modalConfirmAction = null;
+    }
+
+    function requestRestart() {
+      openConfirmModal({
+        title: "確定要重新開始嗎？",
+        message: "目前的作答紀錄將會清除，並重新隨機排列所有題目順序。",
+        confirmLabel: "確認重新開始",
+        onConfirm: startNewQuiz
+      });
+    }
+
+    function requestFinishEarly() {
+      const unanswered = state.records.filter((r) => r.selected === null).length;
+      const msg = unanswered > 0
+        ? `目前還有 ${unanswered} 題尚未作答，提早看成績會將未作答題目一律算錯並列入錯題清單。確定要結束嗎？`
+        : "所有題目都已作答完畢，確定要前往成績頁嗎？";
+      openConfirmModal({
+        title: "提早查看成績？",
+        message: msg,
+        confirmLabel: "確定看成績",
+        onConfirm: renderResultScreen
+      });
+    }
+
+    // 綁定事件
+    el.startBtn.addEventListener("click", startNewQuiz);
+    el.quizRestartBtn.addEventListener("click", requestRestart);
+    el.resultRestartBtn.addEventListener("click", requestRestart);
+    el.nextBtn.addEventListener("click", goNextOrResult);
+    el.skipBtn.addEventListener("click", goNextOrResult);
+    el.finishEarlyBtn.addEventListener("click", requestFinishEarly);
+
+    el.modalCancelBtn.addEventListener("click", closeConfirmModal);
+    el.modalConfirmBtn.addEventListener("click", () => {
+      const action = state.modalConfirmAction;
+      closeConfirmModal();
+      if (typeof action === "function") {
+        action();
+      }
+    });
+
+    el.confirmModal.addEventListener("click", (event) => {
+      if (event.target === el.confirmModal) {
+        closeConfirmModal();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !el.confirmModal.classList.contains("hidden")) {
+        closeConfirmModal();
+      }
+    });
+
+    // 初始化
+    el.validCountText.textContent = String(VALID_QUESTIONS.length);
+    renderExcludedLists();
+    showScreen("start");
+  </script>
+</body>
+</html>
